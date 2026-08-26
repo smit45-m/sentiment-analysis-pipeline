@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sentiment-pipeline-deployment
+  labels:
+    app: sentiment-pipeline
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: sentiment-pipeline
+  template:
+    metadata:
+      labels:
+        app: sentiment-pipeline
+    spec:
+      containers:
+      - name: sentiment-pipeline
+        image: sentiment-pipeline:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        env:
+        - name: PYTHONUNBUFFERED
+          value: "1"
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 20

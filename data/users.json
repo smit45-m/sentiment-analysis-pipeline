@@ -1,0 +1,18 @@
+{
+  "demo": {
+    "username": "demo",
+    "email": "demo@sentipulse.ai",
+    "full_name": "Demo User",
+    "hashed_password": "d0d10699ca72b619bd0cab79411929bf64fabf7cbf9d3f987c54b0ff9b6d8bf2",
+    "created_at": "2026-08-11T19:14:29.740088",
+    "predictions_count": 0
+  },
+  "testuser": {
+    "username": "testuser",
+    "email": "test@example.com",
+    "full_name": "Test User",
+    "hashed_password": "205755e55a011529bf77b7b83123715cacadad21f051b77249865f7a8813ef9a",
+    "created_at": "2026-08-11T19:17:24.529549",
+    "predictions_count": 0
+  }
+}

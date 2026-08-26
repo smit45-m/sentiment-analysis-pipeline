@@ -1,0 +1,15 @@
+__pycache__
+*.pyc
+.venv/
+.env
+data/raw/*.csv
+models/*.pt
+!models/
+plots/*.png
+!plots/
+.pytest_cache
+.mypy_cache
+*.egg-info
+dist/
+build/
+.DS_Store
